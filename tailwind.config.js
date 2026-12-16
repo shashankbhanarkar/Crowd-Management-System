@@ -5,7 +5,7 @@ export default {
     extend: {
       // ---- Design tokens (single source for colour / type / shadow / radius) ----
       colors: {
-        canvas: '#f4f6f8',
+        canvas: '#f7f8fa',
         line: '#e6e9ed',
         ink: { 900: '#1f2937', 700: '#374151', 500: '#6b7280', 400: '#9ca3af' },
         brand: { 50: '#ecf6f5', 100: '#d5ebe9', 500: '#4f9d98', 600: '#3f8883', 700: '#2f6f6b' },
@@ -15,7 +15,7 @@ export default {
         negative: '#dc2626',
       },
       fontFamily: {
-        sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+        sans: ['"IBM Plex Sans"', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
       },
       boxShadow: {
         card: '0 1px 2px rgba(15, 23, 42, 0.04)',

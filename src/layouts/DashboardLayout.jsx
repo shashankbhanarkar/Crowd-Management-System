@@ -22,7 +22,7 @@ export default function DashboardLayout() {
       <MobileSidebar open={drawerOpen} onClose={() => setDrawerOpen(false)} />
       <div className={`min-w-0 transition-[padding] duration-300 ${collapsed ? 'md:pl-20' : 'md:pl-60'}`}>
         <Header onOpenDrawer={() => setDrawerOpen(true)} />
-        <main id="main" className="mx-auto max-w-[1600px] px-4 py-5 sm:px-6">
+        <main id="main" className="mx-auto max-w-[1600px] px-4 py-6 sm:px-6">
           {/* keyed by route so each page fades in on navigation */}
           <motion.div key={pathname} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}>
             <Outlet />

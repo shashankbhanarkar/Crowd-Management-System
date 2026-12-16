@@ -12,10 +12,10 @@
   .card { @apply rounded-card border border-line bg-white shadow-card; }
   /* Dark teal sidebar: vertical gradient + faint geometric line pattern (SVG, no extra request). */
   .sidebar-surface {
-    background-color: #0b2f30;
+    background-color: #1c3a3a;
     background-image:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 640'%3E%3Cg stroke='rgba(255,255,255,0.08)' stroke-width='1' fill='none'%3E%3Cpath d='M-10 300 L90 380 L40 520 L150 600 M90 380 L210 330 L240 450 L150 600 M210 330 L170 220 L240 150 M170 220 L60 250 L-10 300 M60 250 L100 120 L200 60 M100 120 L20 40 M150 600 L260 640 M40 520 L-10 600 M90 380 L60 250 M170 220 L90 380'/%3E%3C/g%3E%3C/svg%3E"),
-      linear-gradient(180deg, #0a2628 0%, #0c3f3e 50%, #0f5b56 100%);
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 640'%3E%3Cg stroke='rgba(255,255,255,0.11)' stroke-width='1' fill='none'%3E%3Cpath d='M-10 300 L90 380 L40 520 L150 600 M90 380 L210 330 L240 450 L150 600 M210 330 L170 220 L240 150 M170 220 L60 250 L-10 300 M60 250 L100 120 L200 60 M100 120 L20 40 M150 600 L260 640 M40 520 L-10 600 M90 380 L60 250 M170 220 L90 380'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #28292a 0%, #233233 10%, #154b4a 33%, #0c5857 50%, #164646 70%, #1d3c3d 80%, #233233 91%, #272829 100%);
     background-size: cover;
     background-position: center;
   }

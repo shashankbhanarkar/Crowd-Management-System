@@ -34,8 +34,9 @@ export default function CrowdEntries() {
 
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }} className="space-y-4">
-      <PageHeader title="Crowd Entries" />
-      <section className="card overflow-hidden" aria-label="Crowd entries">
+      {/* The reference design titles this page "Overview"; change the string to "Crowd Entries" if preferred. */}
+      <PageHeader title="Overview" />
+      <section className="overflow-hidden rounded-[4px] border border-[#eaeaea] bg-white" aria-label="Crowd entries">
         <EntriesTable
           records={records}
           loading={isPending}
@@ -45,7 +46,7 @@ export default function CrowdEntries() {
           timezone={site.timezone}
         />
       </section>
-      {!failed && <Pagination page={page} totalPages={totalPages} hasNext={hasNext} disabled={isFetching} onChange={setPage} />}
+      {!failed && <div className="!mt-3.5"><Pagination page={page} totalPages={totalPages} hasNext={hasNext} disabled={isFetching} onChange={setPage} /></div>}
     </motion.div>
   );
 }

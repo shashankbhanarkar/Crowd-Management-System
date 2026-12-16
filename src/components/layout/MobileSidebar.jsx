@@ -27,13 +27,13 @@ export default function MobileSidebar({ open, onClose }) {
             exit={{ x: '-100%' }}
             transition={{ type: 'tween', duration: 0.25 }}
           >
-            <div className="flex h-14 items-center justify-between px-5">
+            <div className="flex h-[60px] items-center justify-between pl-[18px] pr-4">
               <Logo />
               <button type="button" onClick={onClose} aria-label="Close menu" className="rounded-md p-1.5 text-white/80 hover:bg-white/10 hover:text-white">
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
-            <div className="mt-2"><NavList onNavigate={onClose} idPrefix="mobile" /></div>
+            <div className="mt-[15px]"><NavList onNavigate={onClose} idPrefix="mobile" /></div>
             <div className="mt-auto px-3 pb-4"><LogoutButton /></div>
           </motion.aside>
         </div>

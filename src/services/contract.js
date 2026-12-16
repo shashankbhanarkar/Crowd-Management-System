@@ -174,11 +174,15 @@ export const parseEntries = (data) => {
   return {
     records: (Array.isArray(rows) ? rows : []).map((r, i) => ({
       id: pick(r, ["id", "_id", "visitId"]) ?? `row-${i}`,
-      name: pick(r, ["name", "visitorName", "personName"]),
+      name: pick(r, ["name", "visitorName", "personName", "fullName"]),
       gender: pick(r, ["gender", "sex"]),
-      entryTime: pick(r, ["entryTime", "entry", "entryAt", "inTime"]),
-      exitTime: pick(r, ["exitTime", "exit", "exitAt", "outTime"]),
+      entryTime: pick(r, ["entryTime", "entryUtc", "entryLocal", "entry", "entryAt", "inTime"]),
+      exitTime: pick(r, ["exitTime", "exitUtc", "exitLocal", "exit", "exitAt", "outTime"]),
       dwell: pick(r, ["dwellTime", "dwell", "dwellMinutes"]),
+      action: pick(r, ["action", "type", "event"]),
+      zone: pick(r, ["zone", "zoneName", "zoneId"]),
+      site: pick(r, ["site", "siteName", "siteId"]),
+      severity: pick(r, ["severity", "level", "alertLevel"]),
       // Optional: only used when the backend really sends an image URL; otherwise the UI shows initials.
       avatar: [
         pick(r, [
@@ -189,6 +193,8 @@ export const parseEntries = (data) => {
           "imageUrl",
           "image",
           "profileImage",
+          "picture",
+          "profilePic",
         ]),
       ].find((v) => typeof v === "string" && v),
     })),
@@ -214,10 +220,13 @@ export const parseLiveOccupancy = (payload) =>
 
 // CONFIRM: `alert` payload keys. Spec says: action type, zone, site, severity.
 export const parseAlert = (payload) => ({
+  id: pick(payload, ["id", "alertId", "eventId", "visitId"]),
+  name: pick(payload, ["name", "visitorName", "personName", "fullName", "person"]),
   action: pick(payload, ["action", "type", "event"]),
   zone: pick(payload, ["zone", "zoneName", "zoneId"]),
   site: pick(payload, ["site", "siteName", "siteId"]),
   severity: pick(payload, ["severity", "level"]),
+  occurredAt: pick(payload, ["timestamp", "time", "occurredAt", "createdAt", "utc", "date"]),
 });
 
 // Site the socket payload refers to, if it names one (used to ignore other sites' events).

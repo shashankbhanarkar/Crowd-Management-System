@@ -1,11 +1,11 @@
-import { useRef } from 'react';
-import { Calendar } from 'lucide-react';
-import { useSite } from '../../hooks/useSite';
-import { todayKey } from '../../utils/dates';
+import { useRef } from "react";
+import { Calendar } from "lucide-react";
+import { useSite } from "../../hooks/useSite";
+import { todayKey } from "../../utils/dates";
 
 const labelFor = (key) => {
-  const [y, m, d] = key.split('-').map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString([], { day: 'numeric', month: 'short', year: 'numeric' });
+  const [y, m, d] = key.split("-").map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString([], { day: "numeric", month: "short", year: "numeric" });
 };
 
 // "Today" by default. Picking another day re-requests the analytics for that day (site timezone).
@@ -23,9 +23,9 @@ export default function DateFilter() {
   };
 
   return (
-    <label className="relative inline-flex cursor-pointer items-center gap-2 rounded-md border border-line bg-white px-3 py-1.5 text-sm text-ink-700 shadow-card transition-colors hover:bg-canvas focus-within:ring-2 focus-within:ring-brand-500">
-      <Calendar className="h-4 w-4 text-ink-500" aria-hidden="true" />
-      <span>{dateKey ? labelFor(dateKey) : 'Today'}</span>
+    <label className="relative inline-flex h-10 w-full min-w-[160px] cursor-pointer items-center gap-1.5 rounded-[4px] border border-[#e3e5e9] bg-white px-4 text-base text-[#1e1e1f] transition-colors hover:bg-canvas focus-within:ring-2 focus-within:ring-brand-500 sm:w-[200px]">
+      <Calendar className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
+      <span>{dateKey ? labelFor(dateKey) : "Today"}</span>
       <input
         ref={inputRef}
         type="date"

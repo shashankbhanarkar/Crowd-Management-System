@@ -89,3 +89,14 @@ The token returned by login is kept in `sessionStorage` (cleared when the tab cl
 ## Deployment
 
 `npm run build` outputs static files in `dist/`. Deploy to Netlify, Vercel, Render, Firebase Hosting, etc. Because this is a single-page app, add a rewrite of all paths to `/index.html` (Netlify: `/* /index.html 200`; Vercel: a rewrite to `/index.html`). Set the env variables in the host's dashboard. If the browser blocks calls because of CORS, the backend must allow your deployed origin.
+
+
+## UI reference notes (pixel-matched design)
+- Font: IBM Plex Sans (bundled via `@fontsource/ibm-plex-sans`, no external request).
+- Sidebar gradient, header (site selector, bell, user avatar), date filter, table column widths, row height and pagination were measured from the reference screenshot.
+- **Bell**: the red dot appears when an `alert` Socket.IO event arrives; clicking it clears it.
+- **User avatar**: taken from the login JWT claims (`picture`, or initials from `name`/`email`) when present; otherwise a generic icon.
+- **Visitor avatars**: shown only when the entry-exit API returns an image URL (keys tried: `avatar`, `avatarUrl`, `photo`, `photoUrl`, `imageUrl`, `image`, `profileImage`, `picture`, `profilePic`); otherwise initials.
+- **Rows per page**: `VITE_ENTRIES_PAGE_SIZE` (default 11, as in the reference).
+- The English/Arabic pill in the header is visual only (no translations exist). Remove `LanguagePill` in `src/components/layout/Header.jsx` to drop it.
+- The Crowd Entries page heading reads "Overview" to match the reference; change it in `src/pages/CrowdEntries.jsx`.

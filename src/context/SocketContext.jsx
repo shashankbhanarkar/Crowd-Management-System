@@ -1,4 +1,4 @@
-import { createContext, useEffect, useMemo, useState } from 'react';
+import { createContext, useCallback, useEffect, useMemo, useState } from 'react';
 import toast from 'react-hot-toast';
 import { useAuth } from '../hooks/useAuth';
 import { useSite } from '../hooks/useSite';
@@ -18,6 +18,8 @@ export function SocketProvider({ children }) {
   const [status, setStatus] = useState(SOCKET_URL ? 'connecting' : 'unconfigured');
   const [liveOccupancy, setLiveOccupancy] = useState(null);
   const [samples, setSamples] = useState([]);
+  const [alerts, setAlerts] = useState([]);
+  const [unreadAlerts, setUnreadAlerts] = useState(0);
 
   useEffect(() => {
     if (!token) return undefined; // only connect while signed in
@@ -44,6 +46,13 @@ export function SocketProvider({ children }) {
     // `alert`: show a toast distinguishing entry/exit and severity.
     const onAlert = (payload) => {
       const alert = parseAlert(payload);
+      const record = {
+        ...alert,
+        id: alert.id ?? `alert-${Date.now()}-${Math.random().toString(36).slice(2)}`,
+        occurredAt: alert.occurredAt ?? Date.now(),
+      };
+      setAlerts((prev) => [record, ...prev].slice(0, 20));
+      setUnreadAlerts((n) => n + 1);
       toast.custom((t) => <Notification alert={alert} visible={t.visible} onDismiss={() => toast.dismiss(t.id)} />, {
         duration: 6000,
       });
@@ -65,9 +74,15 @@ export function SocketProvider({ children }) {
       disconnectSocket();
       setLiveOccupancy(null);
       setSamples([]);
+      setAlerts([]);
+      setUnreadAlerts(0);
     };
   }, [token, siteId]);
 
-  const value = useMemo(() => ({ status, liveOccupancy, samples }), [status, liveOccupancy, samples]);
+  const clearAlerts = useCallback(() => setUnreadAlerts(0), []);
+  const value = useMemo(
+    () => ({ status, liveOccupancy, samples, alerts, unreadAlerts, clearAlerts }),
+    [status, liveOccupancy, samples, alerts, unreadAlerts, clearAlerts],
+  );
   return <SocketContext.Provider value={value}>{children}</SocketContext.Provider>;
 }
