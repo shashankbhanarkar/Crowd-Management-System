@@ -6,8 +6,6 @@ import { PersonStanding } from 'lucide-react';
 const MALE = '#5b9f9a';
 const FEMALE = '#b4e0dc';
 
-// Share of male vs female, computed from the backend demographics series
-// (sum of each gender's counts over the selected day). Nothing is hardcoded.
 function DemographicsDonut({ data }) {
   const reduce = useReducedMotion();
   const { male, female, total } = useMemo(() => {

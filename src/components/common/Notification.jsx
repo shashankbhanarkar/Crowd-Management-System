@@ -1,6 +1,5 @@
 import { AlertCircle, LogIn, LogOut, X } from 'lucide-react';
 
-// Severity -> colour. Matching is loose because the exact severity vocabulary comes from the backend.
 const toneFor = (severity) => {
   const s = String(severity ?? '').toLowerCase();
   if (/high|critical|severe|danger/.test(s)) return { box: 'border-red-200 bg-red-50', badge: 'bg-red-100 text-red-800', icon: 'text-negative' };
@@ -8,7 +7,6 @@ const toneFor = (severity) => {
   return { box: 'border-line bg-white', badge: 'bg-brand-50 text-brand-700', icon: 'text-brand-600' };
 };
 
-// Real-time alert toast. Only fields present in the payload are rendered.
 export default function Notification({ alert, visible = true, onDismiss }) {
   const action = String(alert.action ?? '');
   const isExit = /exit/i.test(action);

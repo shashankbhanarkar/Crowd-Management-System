@@ -1,4 +1,3 @@
-// Labelled input. `trailing` renders a control (e.g. the password toggle) inside the field.
 export default function Input({ id, label, trailing = null, className = '', ...rest }) {
   return (
     <div className={className}>

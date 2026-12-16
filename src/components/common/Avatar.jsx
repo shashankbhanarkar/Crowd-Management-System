@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { initials } from "../../utils/formatters";
 
-// Shows the real photo only when the backend supplied one (and it loads); otherwise initials.
 export default function Avatar({ name, src, className = "h-[25px] w-[25px] text-[10px]" }) {
   const [failed, setFailed] = useState(false);
   if (src && !failed) {

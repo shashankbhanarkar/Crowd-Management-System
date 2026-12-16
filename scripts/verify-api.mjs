@@ -1,6 +1,3 @@
-// Live API check against the staging backend, using the SAME payload builders and parsers as the app.
-//   CMS_USER='you@example.com' CMS_PASS='...' npm run verify:api
-// Prints status codes and response KEY NAMES only. Never prints credentials or the token.
 import {
   authHeader,
   buildDemographicsPayload,
